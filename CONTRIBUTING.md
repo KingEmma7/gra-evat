@@ -19,6 +19,10 @@ Use synthetic identities and the literal `mock` key in examples and fixtures. Ne
 
 API changes need evidence from the [v8.2 contract](docs/API.md) or an official GRA source. Preserve exact field casing, endpoint spelling and response structure. Document uncertain choices in [ASSUMPTIONS.md](docs/ASSUMPTIONS.md). Add a regression for changed arithmetic, validation, retry or refund behavior. Keep money in integer pesewas and reuse the shared browser/server mock logic.
 
+## Update a dependency
+
+The workspace has one `pnpm-lock.yaml`. After editing a package manifest, run `pnpm install --lockfile-only` from the repository root. Review the changed versions and commit the root lockfile with the manifest. Run `pnpm install --frozen-lockfile` before testing. If a bot opens two pull requests for the same fix, review the one that updates both the manifest and lockfile.
+
 ## Check your change
 
 For prose-only changes, check links and run Prettier on the files you edited. For a code change, run the affected tests first, then the project checks:

@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # One pnpm workspace shares one root lockfile. Do not add entries per package.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Preserve security-only updates. Routine version bumps are reviewed manually.
+    open-pull-requests-limit: 0
+    groups:
+      workspace-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
